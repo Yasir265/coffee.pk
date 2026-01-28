@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Open+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Coffee Theme Colors */
+    --background: 30 25% 96%;
+    --foreground: 20 20% 15%;
+
+    --card: 30 30% 98%;
+    --card-foreground: 20 20% 15%;
+
+    --popover: 30 30% 98%;
+    --popover-foreground: 20 20% 15%;
+
+    /* Main brand color - Rich Coffee Brown */
+    --primary: 25 60% 25%;
+    --primary-foreground: 30 30% 98%;
+
+    /* Secondary - Cream */
+    --secondary: 35 50% 90%;
+    --secondary-foreground: 20 20% 15%;
+
+    /* Muted - Light Beige */
+    --muted: 30 30% 92%;
+    --muted-foreground: 20 15% 45%;
+
+    /* Accent - Gold/Orange for CTAs */
+    --accent: 35 90% 55%;
+    --accent-foreground: 20 20% 10%;
+
+    /* Coffee Dark for headers */
+    --coffee-dark: 20 25% 12%;
+    --coffee-dark-foreground: 30 30% 98%;
+
+    /* Warm Gold */
+    --gold: 40 85% 50%;
+    --gold-foreground: 20 20% 10%;
+
+    /* Cream White */
+    --cream: 40 60% 97%;
+    --cream-foreground: 20 20% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 20% 85%;
+    --input: 30 20% 85%;
+    --ring: 25 60% 25%;
+
+    --radius: 0.5rem;
+
+    /* Sidebar - Coffee themed */
+    --sidebar-background: 25 30% 15%;
+    --sidebar-foreground: 30 30% 92%;
+    --sidebar-primary: 35 90% 55%;
+    --sidebar-primary-foreground: 20 20% 10%;
+    --sidebar-accent: 25 25% 22%;
+    --sidebar-accent-foreground: 30 30% 92%;
+    --sidebar-border: 25 20% 20%;
+    --sidebar-ring: 35 90% 55%;
+  }
+
+  .dark {
+    --background: 20 20% 8%;
+    --foreground: 30 30% 92%;
+
+    --card: 20 18% 12%;
+    --card-foreground: 30 30% 92%;
+
+    --popover: 20 18% 12%;
+    --popover-foreground: 30 30% 92%;
+
+    --primary: 35 90% 55%;
+    --primary-foreground: 20 20% 10%;
+
+    --secondary: 25 25% 18%;
+    --secondary-foreground: 30 30% 92%;
+
+    --muted: 25 20% 18%;
+    --muted-foreground: 30 20% 60%;
+
+    --accent: 35 90% 55%;
+    --accent-foreground: 20 20% 10%;
+
+    --coffee-dark: 20 25% 8%;
+    --coffee-dark-foreground: 30 30% 98%;
+
+    --gold: 40 85% 50%;
+    --gold-foreground: 20 20% 10%;
+
+    --cream: 30 15% 15%;
+    --cream-foreground: 30 30% 92%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 25 20% 20%;
+    --input: 25 20% 20%;
+    --ring: 35 90% 55%;
+
+    --sidebar-background: 20 20% 6%;
+    --sidebar-foreground: 30 30% 92%;
+    --sidebar-primary: 35 90% 55%;
+    --sidebar-primary-foreground: 20 20% 10%;
+    --sidebar-accent: 25 20% 12%;
+    --sidebar-accent-foreground: 30 30% 92%;
+    --sidebar-border: 25 15% 15%;
+    --sidebar-ring: 35 90% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  /* Hero button style */
+  .btn-hero {
+    @apply inline-block px-8 py-4 bg-accent text-accent-foreground font-semibold uppercase tracking-wider text-sm rounded-none transition-all duration-300 hover:bg-primary hover:text-primary-foreground;
+  }
+
+  /* Primary button */
+  .btn-primary {
+    @apply inline-block px-6 py-3 bg-primary text-primary-foreground font-semibold uppercase tracking-wider text-sm transition-all duration-300 hover:bg-accent hover:text-accent-foreground;
+  }
+
+  /* Secondary/Ghost button */
+  .btn-secondary {
+    @apply inline-block px-6 py-3 bg-transparent border-2 border-primary text-primary font-semibold uppercase tracking-wider text-sm transition-all duration-300 hover:bg-primary hover:text-primary-foreground;
+  }
+
+  /* Section styling */
+  .section-padding {
+    @apply py-20 md:py-28;
+  }
+
+  .section-heading {
+    @apply text-4xl md:text-5xl font-heading font-bold text-coffee-dark mb-4;
+  }
+
+  .section-subheading {
+    @apply text-lg text-muted-foreground max-w-2xl mx-auto mb-12;
+  }
+
+  /* Card hover effect */
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-2;
+  }
+
+  /* Product card */
+  .product-card {
+    @apply bg-card rounded-sm overflow-hidden shadow-md card-hover;
+  }
+
+  /* Price tag */
+  .price-tag {
+    @apply text-accent font-bold text-xl;
+  }
+
+  /* Icon box */
+  .icon-box {
+    @apply w-20 h-20 rounded-full bg-accent/10 flex items-center justify-center text-accent text-3xl mb-6;
+  }
+
+  /* Testimonial quote */
+  .testimonial-quote {
+    @apply text-lg italic text-foreground/80 leading-relaxed;
+  }
+
+  /* Blog card */
+  .blog-card {
+    @apply bg-card overflow-hidden shadow-md card-hover;
+  }
+
+  /* Form input styling */
+  .form-input {
+    @apply w-full px-4 py-3 bg-cream border border-border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all duration-300;
+  }
+
+  /* Navbar link */
+  .nav-link {
+    @apply text-sm uppercase tracking-wider font-medium transition-colors duration-300 hover:text-accent;
+  }
+
+  /* Stats counter */
+  .stat-number {
+    @apply text-5xl md:text-6xl font-heading font-bold text-accent;
+  }
+
+  .stat-label {
+    @apply text-sm uppercase tracking-wider text-muted-foreground mt-2;
+  }
+}
+
+@layer utilities {
+  /* Fade in animation */
+  .fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Overlay gradient for hero */
+  .hero-overlay {
+    background: linear-gradient(
+      to right,
+      hsla(var(--coffee-dark), 0.85) 0%,
+      hsla(var(--coffee-dark), 0.6) 50%,
+      hsla(var(--coffee-dark), 0.4) 100%
+    );
+  }
+
+  /* Dark section background */
+  .bg-dark-section {
+    background-color: hsl(var(--coffee-dark));
+    color: hsl(var(--coffee-dark-foreground));
+  }
+
+  /* Cream section background */
+  .bg-cream-section {
+    background-color: hsl(var(--cream));
+  }
+}
